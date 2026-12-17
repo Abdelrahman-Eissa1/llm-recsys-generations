@@ -1,0 +1,18 @@
+# Recommended full study: 2 families x 5 generations, ~7-12B class, spaced 2024-2026.
+# Served by Ollama (GPU). Verify tags at https://ollama.com/library before running.
+# generation = order of release within the family. release = month of first public weights.
+defaults:
+  backend: ollama
+  base_url: http://localhost:11434
+  reasoning: false            # hybrid-thinking models (Qwen3, Qwen3.5) answer without a thinking trace
+models:
+  - {name: Qwen1.5-7B,  family: Qwen,  generation: 1, release: 2024-02, params_b: 7.7, api_model: "qwen:7b"}
+  - {name: Qwen2-7B,    family: Qwen,  generation: 2, release: 2024-06, params_b: 7.6, api_model: "qwen2:7b"}
+  - {name: Qwen2.5-7B,  family: Qwen,  generation: 3, release: 2024-09, params_b: 7.6, api_model: "qwen2.5:7b"}
+  - {name: Qwen3-8B,    family: Qwen,  generation: 4, release: 2025-04, params_b: 8.2, api_model: "qwen3:8b"}
+  - {name: Qwen3.5-9B,  family: Qwen,  generation: 5, release: 2026-03, params_b: 9.0, api_model: "qwen3.5:9b"}
+  - {name: Gemma-7B,    family: Gemma, generation: 1, release: 2024-02, params_b: 8.5, api_model: "gemma:7b"}
+  - {name: Gemma2-9B,   family: Gemma, generation: 2, release: 2024-06, params_b: 9.2, api_model: "gemma2:9b"}
+  - {name: Gemma3-12B,  family: Gemma, generation: 3, release: 2025-03, params_b: 12.2, api_model: "gemma3:12b"}
+  - {name: Gemma3n-E4B, family: Gemma, generation: 4, release: 2025-06, params_b: 6.9, api_model: "gemma3n:e4b"}
+  - {name: Gemma4-E4B,  family: Gemma, generation: 5, release: 2026-04, params_b: 8.0, api_model: "gemma4:e4b"}

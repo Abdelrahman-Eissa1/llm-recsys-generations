@@ -1,0 +1,18 @@
+# Pilot run actually executed for this report: CPU-only, 4 threads, GGUF Q4_K_M, ~3-4B class.
+# Weights were pulled from Docker Hub's `ai/` model catalog (scripts/pull_docker_gguf.py), which
+# re-packages the official GGUF conversions. Same quantization for every model.
+defaults:
+  backend: openai_compat          # served locally by llama-cpp-python's OpenAI-compatible server
+  n_ctx: 4096
+  n_threads: 4
+models:
+  - {name: Qwen2.5-3B,        family: Qwen,  generation: 1, release: 2024-09, params_b: 3.1, gguf: models/qwen2.5_3B-Q4_K_M.gguf}
+  - {name: Qwen3-4B-2507,     family: Qwen,  generation: 2, release: 2025-08, params_b: 4.0, gguf: models/qwen3_4b-instruct-2507-q4_K_M.gguf}
+  - {name: Qwen3.5-4B,        family: Qwen,  generation: 3, release: 2026-03, params_b: 4.0, gguf: models/qwen3.5_4b-q4_K_M.gguf}
+  # Qwen3.5's chat template answers without thinking unless enable_thinking=true is passed
+  # (it pre-fills an empty <think></think>); Gemma4's template defaults to enable_thinking=false.
+  - {name: Gemma3-4B,         family: Gemma, generation: 1, release: 2025-03, params_b: 4.3, gguf: models/gemma3_4b-q4_K_M.gguf}
+  # EXCLUDED (Dec 16 re-test, llama-cpp-python 0.3.38): both Docker Hub GGUF builds give empty or <pad>-only output
+  - {name: Gemma3n-E4B,       family: Gemma, generation: 2, release: 2025-06, params_b: 6.9, gguf: models/gemma3n_e4b-q4_K_M.gguf}
+  - {name: Gemma4-E4B,        family: Gemma, generation: 3, release: 2026-04, params_b: 8.0, gguf: models/gemma4_e4b-q4_K_M.gguf}
+  - {name: Llama3.2-3B,       family: Llama, generation: 1, release: 2024-09, params_b: 3.2, gguf: models/llama3.2_3B-Q4_K_M.gguf}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/raw/
+data/processed/
+models/
+*.gguf
+results/raw/
+results/logs/
+results/all_records.pkl
+.env

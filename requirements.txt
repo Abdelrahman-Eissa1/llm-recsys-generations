@@ -1,0 +1,13 @@
+# core
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+pyyaml>=6
+tqdm>=4.66
+matplotlib>=3.8
+# LLM access via LangChain (swappable backends)
+langchain-core>=0.3
+langchain-openai>=0.2      # any OpenAI-compatible server: llama.cpp, vLLM, Ollama(/v1), LM Studio, Groq, OpenRouter, Together
+langchain-ollama>=0.2      # native Ollama backend (optional)
+# local inference server used for the pilot run (CPU, GGUF)
+llama-cpp-python[server]>=0.3.16
