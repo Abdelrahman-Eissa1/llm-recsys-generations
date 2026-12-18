@@ -2,6 +2,11 @@
 
 Dataset: Amazon Reviews, Electronics (laptops, tablets, phones, chargers, cables, cameras...).
 
+## Hypotheses
+- **H1 Accuracy.** Each newer generation ranks the held-out product higher than its predecessor in the same family (NDCG@10, paired Wilcoxon test, p < 0.05).
+- **H2 Popularity bias.** Newer generations rely more on popular products (higher popularity percentile of the top 5) and therefore find niche products less often.
+- **H3 Robustness.** Newer generations are less affected by candidate order and prompt wording, and give more consistent answers across repeated runs.
+
 ## Research questions
 - **RQ1 Accuracy.** Do successive generations within a family rank the held-out product higher (HR@k, NDCG@k, MRR)?
 - **RQ2 Popularity and niche taste.** Do newer generations lean more or less on popular items, and do they find the customer's next product when it is a niche (long-tail) product?

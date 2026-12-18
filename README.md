@@ -8,6 +8,14 @@ The evaluation goes beyond accuracy. It also measures popularity bias, niche-ite
 
 ![NDCG@10 per model](results/figures/F1_ndcg_by_model.png)
 
+## Hypotheses
+
+Each hypothesis compares a model with its direct predecessor in the same family, on the same users:
+
+- **H1 (accuracy).** Each newer generation ranks the held-out product higher than its predecessor (NDCG@10, paired Wilcoxon test). **Partly supported:** only Qwen2.5 → Qwen3 is a significant gain.
+- **H2 (popularity bias).** Newer generations rely more on popular products and find niche products less often. **Rejected:** no model shows a meaningful popularity bias on products, in any generation.
+- **H3 (robustness).** Newer generations are less affected by candidate order and prompt wording, and more consistent across runs. **Largely supported** for order and wording, not for consistency; Qwen3.5 partly regresses.
+
 ## Key findings
 
 | Model (release) | NDCG@10 | HR@10 | HR@1 | HR@10 on niche products | Candidate #1 ranked first | Valid output |
